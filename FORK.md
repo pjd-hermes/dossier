@@ -42,7 +42,7 @@ release the fork is merged up to, then the fork's own semver. A `-` is used beca
    a draft that `desktop.yml` publishes once the desktop downloads are attached; here that never runs, so the release is
    published at once.
 
-Fork versions: `0.1.0` is the first release (upstream 1.11.0 merged, plus saved searches and multi-provider job search). The next one, `0.2.0`, is the release that has upstream 1.15.1 merged: the fork's saved searches, multi-provider job search and OpenCode Go are gone, replaced by upstream's, and a migration moves PJ's data (below). The next one, `0.3.0`, adds access tokens for the MCP endpoint and the tools for checking what the job agent finds (below); it is tagged on upstream 1.15.2 (`v1.15.2-pjd.0.3.0`), because 1.15.2 was merged before the tag was cut.
+Fork versions: `0.1.0` is the first release (upstream 1.11.0 merged, plus saved searches and multi-provider job search). The next one, `0.2.0`, is the release that has upstream 1.15.1 merged: the fork's saved searches, multi-provider job search and OpenCode Go are gone, replaced by upstream's, and a migration moves PJ's data (below). The next one, `0.3.0`, adds access tokens for the MCP endpoint and the tools for checking what the job agent finds (below); it was tagged `v1.15.1-pjd.0.3.0`, on upstream 1.15.1, before 1.15.2 was merged. The next one, `0.4.0`, is the release that has upstream 1.15.3 merged (`v1.15.3-pjd.0.4.0`): it adds the posting recorder (`draft` scope), the vetting display in Positions and the other fork work merged since `0.3.0`.
 
 ## Rules
 
