@@ -151,7 +151,7 @@ test("connects a script with a personal token made in Settings, read-only, until
   // It reads, and can't write.
   const list = await mcp(token, { jsonrpc: "2.0", id: 1, method: "tools/list" });
   expect(list.status()).toBe(200);
-  expect((await rpc(list)).result.tools?.map((tool) => tool.name).sort()).toEqual(["check_draft", "get_application", "get_posting", "get_profile", "list_agent_candidates", "list_applications"]);
+  expect((await rpc(list)).result.tools?.map((tool) => tool.name).sort()).toEqual(["check_draft", "company_history", "get_application", "get_posting", "get_profile", "list_agent_candidates", "list_agent_finds", "list_applications"]);
   const profile = await rpc(await mcp(token, { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "get_profile", arguments: {} } }));
   expect(JSON.parse(profile.result.content![0].text)).toMatchObject({ name: "Jane Doe" });
   const write = await (await mcp(token, { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "track_application", arguments: { company: "Acme", stands: "not_sent" } } })).text();

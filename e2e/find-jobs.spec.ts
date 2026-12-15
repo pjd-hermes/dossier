@@ -347,7 +347,9 @@ test("adds a position by hand, under Saved, and just tracks it from there (E40-2
   await page.waitForURL(/\/applications\/c/);
   await expect(page.getByRole("heading", { level: 1, name: "Content Designer at Tulip Health" })).toBeVisible();
 
-  // Back in Positions it shows as applied for.
-  await page.goto("/jobs?show=applied");
-  await expect(page.getByRole("list", { name: "Postings" }).getByRole("button", { name: /^Content Designer/ })).toBeVisible();
+  // Back in Positions it shows with its application. Fork: tracked as not sent yet, it's a Draft, which isn't applied for (only an application past Draft is).
+  await page.goto("/jobs?view=saved");
+  const tracked = page.getByRole("list", { name: "Postings" }).getByRole("button", { name: /^Content Designer/ });
+  await expect(tracked).toContainText("Draft");
+  await expect(tracked).not.toContainText("Applied");
 });
