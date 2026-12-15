@@ -1,0 +1,157 @@
+{
+  "format": 1,
+  "id": "USAJOBS",
+  "name": "USAJOBS",
+  "version": "1.0.0",
+  "description": "Federal government jobs in the United States, from the official USAJOBS listing of every agency.",
+  "tag": "US federal jobs \u00b7 free key from USAJOBS \u00b7 needs your email too",
+  "termsUrl": "https://developer.usajobs.gov/terms-of-use",
+  "keyUrl": "https://developer.usajobs.gov/apirequest/",
+  "countries": [
+    "us"
+  ],
+  "kinds": [
+    "any"
+  ],
+  "radius": false,
+  "hosts": [
+    "data.usajobs.gov"
+  ],
+  "base": "https://data.usajobs.gov/api",
+  "fields": [
+    {
+      "name": "email",
+      "type": "text",
+      "label": "Email",
+      "help": "The email address you registered your USAJOBS key with. USAJOBS asks for it in every request."
+    },
+    {
+      "name": "key",
+      "type": "secret",
+      "label": "API key"
+    }
+  ],
+  "quota": null,
+  "credit": {
+    "text": "Jobs from USAJOBS",
+    "link": "https://www.usajobs.gov"
+  },
+  "kind": "json",
+  "search": {
+    "url": "{base}/search",
+    "headers": {
+      "User-Agent": "{fields.email}",
+      "Authorization-Key": "{fields.key}"
+    },
+    "params": [
+      {
+        "name": "Keyword",
+        "value": "{keywords}"
+      },
+      {
+        "name": "LocationName",
+        "value": "{place}",
+        "when": "place"
+      },
+      {
+        "name": "RemoteIndicator",
+        "value": "True",
+        "when": "remoteOnly"
+      },
+      {
+        "name": "DatePosted",
+        "value": "{postedDays}"
+      },
+      {
+        "name": "ResultsPerPage",
+        "value": "{size}"
+      },
+      {
+        "name": "Page",
+        "value": "{page}"
+      }
+    ],
+    "paging": {
+      "type": "page",
+      "size": 25,
+      "total": "SearchResult.SearchResultCountAll",
+      "first": 1
+    },
+    "items": "SearchResult.SearchResultItems",
+    "posting": {
+      "id": "MatchedObjectId",
+      "title": {
+        "path": "MatchedObjectDescriptor.PositionTitle",
+        "clean": "html"
+      },
+      "company": {
+        "first": [
+          {
+            "path": "MatchedObjectDescriptor.OrganizationName",
+            "clean": "html"
+          },
+          {
+            "path": "MatchedObjectDescriptor.DepartmentName",
+            "clean": "html"
+          }
+        ]
+      },
+      "place": {
+        "path": "MatchedObjectDescriptor.PositionLocationDisplay",
+        "clean": "html"
+      },
+      "salary": {
+        "min": "MatchedObjectDescriptor.PositionRemuneration.0.MinimumRange",
+        "max": "MatchedObjectDescriptor.PositionRemuneration.0.MaximumRange",
+        "currency": {
+          "value": "USD"
+        },
+        "period": "MatchedObjectDescriptor.PositionRemuneration.0.Description",
+        "periods": {
+          "Per Year": "a year",
+          "Per Hour": "an hour",
+          "Per Month": "a month",
+          "Per Week": "a week",
+          "Per Day": "a day"
+        }
+      },
+      "postedAt": {
+        "path": "MatchedObjectDescriptor.PublicationStartDate",
+        "as": "iso"
+      },
+      "url": {
+        "first": [
+          {
+            "path": "MatchedObjectDescriptor.PositionURI",
+            "link": true
+          }
+        ]
+      },
+      "applyLink": {
+        "path": "MatchedObjectDescriptor.ApplyURI.0",
+        "link": true
+      },
+      "description": {
+        "join": [
+          {
+            "path": "MatchedObjectDescriptor.UserArea.Details.JobSummary",
+            "clean": "html"
+          },
+          {
+            "path": "MatchedObjectDescriptor.QualificationSummary",
+            "clean": "html"
+          }
+        ],
+        "with": "\n\n"
+      },
+      "complete": false
+    }
+  },
+  "details": {
+    "type": "page"
+  },
+  "test": {
+    "keywords": "analyst",
+    "country": "us"
+  }
+}

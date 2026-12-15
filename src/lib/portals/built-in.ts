@@ -3,6 +3,7 @@ import adzuna from "./built-in/adzuna.json";
 import arbeitsagentur from "./built-in/arbeitsagentur.json";
 import freehire from "./built-in/freehire.json";
 import jsearch from "./built-in/jsearch.json";
+import usajobs from "./built-in/usajobs.json";
 
 // The portals that come with Dossier (E22-2, #388): JSearch, Adzuna, FreeHire
 // and the Bundesagentur für Arbeit, as configs in the same format as any
@@ -12,7 +13,7 @@ import jsearch from "./built-in/jsearch.json";
 // installs through the catalog between releases. Their environment variables
 // are mapped in code, in src/lib/job-search/config.ts, never in the configs.
 
-export const BUILT_IN_PORTALS: readonly PortalConfig[] = [jsearch, adzuna, freehire, arbeitsagentur].map((config) => portalConfigSchema.parse(config));
+export const BUILT_IN_PORTALS: readonly PortalConfig[] = [jsearch, adzuna, freehire, arbeitsagentur, usajobs].map((config) => portalConfigSchema.parse(config));
 
 const BY_ID = new Map(BUILT_IN_PORTALS.map((config) => [config.id, config]));
 

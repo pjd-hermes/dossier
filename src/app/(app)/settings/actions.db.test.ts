@@ -265,6 +265,7 @@ describe("job search settings (E14-4, E22-3)", () => {
       ["ADZUNA", false],
       ["FREEHIRE", false],
       ["ARBEITSAGENTUR", false],
+      ["USAJOBS", false],
     ]);
     await setPortalOn({ portal: "FREEHIRE", on: true });
     expect(Object.entries((await settings()).portals!).filter(([, entry]) => entry.on).map(([id]) => id)).toEqual(["JSEARCH", "FREEHIRE"]);
