@@ -42,7 +42,7 @@ release the fork is merged up to, then the fork's own semver. A `-` is used beca
    a draft that `desktop.yml` publishes once the desktop downloads are attached; here that never runs, so the release is
    published at once.
 
-Fork versions: `0.1.0` is the first release (upstream 1.11.0 merged, plus saved searches and multi-provider job search). The next one, `0.2.0`, is the release that has upstream 1.15.1 merged: the fork's saved searches, multi-provider job search and OpenCode Go are gone, replaced by upstream's, and a migration moves PJ's data (below). The next one, `0.3.0`, adds access tokens for the MCP endpoint and the tools for checking what the job agent finds (below); it was tagged `v1.15.1-pjd.0.3.0`, on upstream 1.15.1, before 1.15.2 was merged. The next one, `0.4.0`, is the release that has upstream 1.15.3 merged (`v1.15.3-pjd.0.4.0`): it adds the posting recorder (`draft` scope), the vetting display in Positions and the other fork work merged since `0.3.0`.
+Fork versions: `0.1.0` is the first release (upstream 1.11.0 merged, plus saved searches and multi-provider job search). The next one, `0.2.0`, is the release that has upstream 1.15.1 merged: the fork's saved searches, multi-provider job search and OpenCode Go are gone, replaced by upstream's, and a migration moves PJ's data (below). The next one, `0.3.0`, adds access tokens for the MCP endpoint and the tools for checking what the job agent finds (below); it was tagged `v1.15.1-pjd.0.3.0`, on upstream 1.15.1, before 1.15.2 was merged. The next one, `0.4.0`, is the release that has upstream 1.15.3 merged (`v1.15.3-pjd.0.4.0`): it adds the posting recorder (`draft` scope), the vetting display in Positions and the other fork work merged since `0.3.0`. The next one, `0.5.0`, is the release that has upstream 1.16.0 merged (`v1.16.0-pjd.0.5.0`).
 
 ## Rules
 
@@ -61,12 +61,16 @@ Fork versions: `0.1.0` is the first release (upstream 1.11.0 merged, plus saved 
 | `src/lib/ai/config.ts`, `src/lib/ai/index.ts`, `src/lib/ai/provider-options.ts` | A stray `OPENCODE_GO` (from an export made before the sync) reads as OpenAI-compatible at OpenCode Go's address, because the enum still has the value and these are exhaustive over it | 1.15.1 sync |
 | `prisma/schema.prisma`, `prisma/sqlite/schema.prisma` | `OPENCODE_GO` stays in the `AiProvider` enum so a database that had it stays valid. Nothing writes it. The SQLite file is derived (`yarn sqlite-schema`) | 1.15.1 sync |
 | `prisma/schema.prisma`, `prisma/sqlite/schema.prisma` | `Posting.vetting`: what was found out about whether a posting is real (see "Access tokens and vetting" below) | Tokens and vetting |
-| `src/app/api/mcp/route.ts` | Tries a named access token before OAuth, and passes its name and scope on | Tokens and vetting |
-| `src/lib/connector/tools.ts` | Three thin calls: `limitTools` (what a token may use), `registerVettingTools` (the five new tools) and `existingApplicationFor` (`draft_application` doesn't draft a posting twice) | Tokens and vetting; the guard in Source and drafting |
+| `src/app/api/mcp/route.ts` | Tries a named access token before OAuth (after upstream's personal tokens), and passes its name and scope on | Tokens and vetting; 1.16.0 sync |
+| `src/lib/connector/tools.ts` | (1.16.0: `createDossierServer` takes the access, and a read-only personal token is the `read` scope.) Three thin calls: `limitTools` (what a token may use), `registerVettingTools` (the five new tools) and `existingApplicationFor` (`draft_application` doesn't draft a posting twice) | Tokens and vetting; the guard in Source and drafting |
 | `src/lib/settings.ts`, `src/lib/data-export.ts`, `src/lib/data-import.ts` | `connectorTokens` and `connectorTokenUse` settings (kept out of exports); `vetting` carried through export and import, without a format version bump so upstream's numbering stays its own | Tokens and vetting |
 | `src/lib/job-search/search.ts`, `src/lib/postings.ts` | `PostingState.vetting`, there only when a verdict exists, so a state reads as upstream's without one | Tokens and vetting |
 | `src/app/(app)/settings/page.tsx`, `connector-section.tsx` | One call each: the access tokens card inside Settings → MCP connector | Tokens and vetting |
 | `src/app/(app)/jobs/posting-results.tsx` | A tag and a "Checked" fact for a posting's verdict; a "Via recruiter" tag and a "Direct posting" link | Tokens and vetting; Source and drafting |
+
+### The 1.16.0 sync: two kinds of token, side by side
+
+Upstream's 1.16.0 added personal tokens (`PersonalToken`, `src/lib/connector/personal-tokens.ts`, `dossier_pat_`: read-only or read and write, with an expiry), which overlap the fork's named access tokens (`dsr_`, scopes read, dismiss, draft). Both stay. In `src/app/api/mcp/route.ts` a personal token is tried first, then a named one, then OAuth; each gives a `ConnectorAccess` (scopes.ts), and a read-only personal token is the `read` scope, so `limitTools` hides what writes and upstream's own filtering at the end of `createDossierServer` is not used. Settings → MCP connector shows both cards (the fork's is "Access tokens", its first scope "View only" and its field "Token label", so the two don't share names in tests). `PostingState` keeps the fork's `applied` next to upstream's `dismissReason`, and `postingLine` keeps `applied` and `drafted`. The fork's `dismiss_posting`, `restore_posting` and `list_agent_finds` stay beside upstream's `mark_postings` and `list_agent_candidates`.
 
 ## Files only this fork has
 

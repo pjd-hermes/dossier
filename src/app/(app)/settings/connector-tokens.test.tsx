@@ -25,7 +25,7 @@ describe("Settings → MCP connector → Access tokens (fork)", () => {
     const user = userEvent.setup();
     render(<ConnectorTokens initial={[]} />);
     expect(screen.getByRole("heading", { name: "Access tokens" })).toBeInTheDocument();
-    await user.type(screen.getByLabelText("Name"), "n8n");
+    await user.type(screen.getByLabelText("Token label"), "n8n");
     await user.click(screen.getByRole("radio", { name: "Read and dismiss" }));
     await user.click(screen.getByRole("button", { name: "Create token" }));
     expect(createConnectorToken).toHaveBeenCalledWith({ name: "n8n", scope: "dismiss" });
@@ -37,13 +37,13 @@ describe("Settings → MCP connector → Access tokens (fork)", () => {
     expect(copyText).toHaveBeenCalledWith("dsr_secret-token-text");
     expect(toast).toHaveBeenCalledWith("Token copied.");
     expect(screen.getByRole("list", { name: "Access tokens" })).toHaveTextContent("n8n");
-    expect(screen.getByLabelText("Name")).toHaveValue("");
+    expect(screen.getByLabelText("Token label")).toHaveValue("");
   });
 
   it("offers a scope that can also draft, and says what it adds", async () => {
     const user = userEvent.setup();
     render(<ConnectorTokens initial={[]} />);
-    await user.type(screen.getByLabelText("Name"), "n8n");
+    await user.type(screen.getByLabelText("Token label"), "n8n");
     await user.click(screen.getByRole("radio", { name: "Read, dismiss and draft" }));
     await user.click(screen.getByRole("button", { name: "Create token" }));
     expect(createConnectorToken).toHaveBeenCalledWith({ name: "n8n", scope: "draft" });
@@ -53,7 +53,7 @@ describe("Settings → MCP connector → Access tokens (fork)", () => {
   it("makes a read-only token unless the other scope is chosen", async () => {
     const user = userEvent.setup();
     render(<ConnectorTokens initial={[]} />);
-    await user.type(screen.getByLabelText("Name"), "report{Enter}");
+    await user.type(screen.getByLabelText("Token label"), "report{Enter}");
     expect(createConnectorToken).toHaveBeenCalledWith({ name: "report", scope: "read" });
   });
 
@@ -83,8 +83,8 @@ describe("Settings → MCP connector → Access tokens (fork)", () => {
     const user = userEvent.setup();
     vi.mocked(createConnectorToken).mockResolvedValueOnce({ ok: false, error: "There's a token with that name already." });
     render(<ConnectorTokens initial={[]} />);
-    await user.type(screen.getByLabelText("Name"), "n8n{Enter}");
-    expect(screen.getByLabelText("Name")).toHaveValue("n8n");
+    await user.type(screen.getByLabelText("Token label"), "n8n{Enter}");
+    expect(screen.getByLabelText("Token label")).toHaveValue("n8n");
     expect(screen.queryByRole("note", { name: "New token" })).not.toBeInTheDocument();
   });
 });
