@@ -169,7 +169,7 @@ describe("the tools for what the job agent found (fork)", () => {
     const code = await issueCode({ clientId, redirectUri: callback, codeChallenge: challengeOf(verifier), resource: "" });
     const claude = (await exchangeCode({ code, clientId, redirectUri: callback, verifier })).access_token;
     const posting = await agentFind("a");
-    expect((await rpc(claude, "tools/list")).result?.tools).toHaveLength(17);
+    expect((await rpc(claude, "tools/list")).result?.tools).toHaveLength(20);
     await tool(claude, "record_vetting", { posting_id: posting.id, verdict: "legit", note: "Real company" });
     expect(await prisma().posting.findUniqueOrThrow({ where: { id: posting.id } })).toMatchObject({ vetting: { checkedBy: "Claude" } });
   });

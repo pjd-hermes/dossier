@@ -27,7 +27,7 @@ test("makes a token, serves its tools by scope, and refuses it once revoked", as
   await expect(page.getByRole("heading", { name: "Access tokens" })).toBeVisible();
 
   // A read-only token.
-  await page.getByLabel("Name", { exact: true }).fill("reports");
+  await page.getByLabel("Token label").fill("reports");
   await page.getByRole("button", { name: "Create token" }).click();
   const readToken = (await page.getByRole("note", { name: "New token" }).locator("code").textContent())!.trim();
   expect(readToken).toMatch(/^dsr_/);
@@ -37,7 +37,7 @@ test("makes a token, serves its tools by scope, and refuses it once revoked", as
   expect(readTools).not.toContain("save_application");
 
   // One that may dismiss.
-  await page.getByLabel("Name", { exact: true }).fill("n8n");
+  await page.getByLabel("Token label").fill("n8n");
   await page.getByRole("radio", { name: "Read and dismiss" }).click();
   await page.getByRole("button", { name: "Create token" }).click();
   // The note shows the first token until the second is made.
