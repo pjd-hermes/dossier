@@ -54,6 +54,7 @@ describe("resolveJobSearchConfig", () => {
       ["ADZUNA", false],
       ["FREEHIRE", false],
       ["ARBEITSAGENTUR", false],
+      ["USAJOBS", false],
     ]);
   });
 

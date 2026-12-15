@@ -363,6 +363,7 @@ function ListField({ field, onSave }: { field: Extract<PortalFieldView, { type: 
 function keyLinkText(portal: PortalView, host: string | null): string {
   if (portal.id === "JSEARCH") return host === "rapidapi" ? "JSearch on RapidAPI" : "OpenWeb Ninja";
   if (portal.id === "ADZUNA") return "Adzuna's developer site";
+  if (portal.id === "USAJOBS") return "USAJOBS's key request";
   return `${portal.name}'s site`;
 }
 

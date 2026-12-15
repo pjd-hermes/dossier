@@ -45,6 +45,14 @@ export const PORTAL_GUIDES: Readonly<Record<string, PortalGuide>> = {
       { text: "Copy your API key and paste it below." },
     ],
   },
+  USAJOBS: {
+    about: "Federal government jobs in the United States, from the official USAJOBS listing of every agency.",
+    cost: "A free key, with no card. USAJOBS also asks for the email address you registered it with.",
+    steps: [
+      { text: "Request a USAJOBS API key. The form asks for your email address and a few details about what you'll use it for.", link: { href: "https://developer.usajobs.gov/apirequest/", label: "USAJOBS's key request" } },
+      { text: "USAJOBS emails you the key. Copy it below, with the same email address you requested it with." },
+    ],
+  },
   ARBEITSAGENTUR: {
     about: "Germany's Federal Employment Agency: every kind of job in Germany, from its own job board.",
     cost: "Free, with no key. It has no official API, so it's your choice, after its note.",

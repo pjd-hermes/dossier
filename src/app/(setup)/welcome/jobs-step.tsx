@@ -214,6 +214,9 @@ function KeyForm({ portal, onConnected }: { portal: PortalView; onConnected: () 
   const guide = guideFor(portal);
   const savedAppId = fieldOf(portal, "appId");
   const [appId, setAppId] = useState(savedAppId?.type === "text" ? savedAppId.value : "");
+  // USAJOBS asks for the email its key was registered with, in every request.
+  const savedEmail = fieldOf(portal, "email");
+  const [email, setEmail] = useState(savedEmail?.type === "text" ? savedEmail.value : "");
   const [key, setKey] = useState("");
   const [status, setStatus] = useState<Status>({ state: "idle" });
   const keyField = fieldOf(portal, "key");
@@ -223,6 +226,7 @@ function KeyForm({ portal, onConnected }: { portal: PortalView; onConnected: () 
     setStatus({ state: "checking" });
     const steps = [
       ...(portal.id === "ADZUNA" ? [() => savePortalField({ portal: "ADZUNA", field: "appId", value: appId })] : []),
+      ...(portal.id === "USAJOBS" ? [() => savePortalField({ portal: "USAJOBS", field: "email", value: email })] : []),
       ...(portal.id === "JSEARCH" ? [() => savePortalField({ portal: "JSEARCH", field: "host", value: "openwebninja" })] : []),
       ...(key.trim() ? [() => savePortalKey({ portal: portal.id, field: "key", change: { action: "set", value: key } })] : []),
     ];
@@ -249,6 +253,7 @@ function KeyForm({ portal, onConnected }: { portal: PortalView; onConnected: () 
         }}
       >
         {portal.id === "ADZUNA" && <Input label="Application ID" autoComplete="off" value={appId} onChange={(event) => setAppId(event.target.value)} />}
+        {portal.id === "USAJOBS" && <Input label="Email registered with USAJOBS" type="email" autoComplete="off" value={email} onChange={(event) => setEmail(event.target.value)} />}
         <Input
           label={portal.id === "ADZUNA" ? "Application key" : `${portal.name} API key`}
           type="password"
